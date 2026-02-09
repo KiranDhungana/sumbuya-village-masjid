@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Donations",
-  description: "Help finish the Sumbuya Village Masjid before Ramadan 2026. Your donation is Sadaqah Jariyah. Lloyd's Bank: Mariama Bangura.",
+  description: "Help finish The Sesay Islamic before Ramadan 2026. Your donation is Sadaqah Jariyah. Lloyd's Bank: Mariama Bangura.",
 };
 
 export default function DonationsPage() {

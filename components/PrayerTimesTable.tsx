@@ -55,7 +55,7 @@ export default function PrayerTimesTable() {
             Daily Prayer Times
           </h2>
           <p className="mt-1 text-sm text-emerald-600">
-            Live from Makkah (Mecca), Saudi Arabia
+            Live from Sierra Leone (Port Loko District)
           </p>
           {date && (
             <p className="mt-1 text-xs text-emerald-500">Date: {date}</p>

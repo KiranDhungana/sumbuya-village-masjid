@@ -47,7 +47,7 @@ export default function LoginPage() {
         <div className="mb-8 text-center">
           <Link href="/" className="inline-block">
             <h1 className="text-3xl font-bold text-emerald-800">
-              Sumbuya Village Masjid
+              The Sesay Islamic
             </h1>
           </Link>
           <p className="mt-2 text-emerald-600">Admin Login</p>

@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 
-// Mecca coordinates: 21.4225° N, 39.8262° E
-const MECCA_LATITUDE = 21.4225;
-const MECCA_LONGITUDE = 39.8262;
+// Sierra Leone coordinates (Port Loko District): 8.5542° N, -12.7387° W
+const SIERRA_LEONE_LATITUDE = 8.5542;
+const SIERRA_LEONE_LONGITUDE = -12.7387;
 
-// Calculation method: 4 = Umm al-Qura, Makkah (used in Saudi Arabia)
-const CALCULATION_METHOD = 4;
+// Calculation method: 1 = Muslim World League (commonly used in West Africa)
+const CALCULATION_METHOD = 1;
 
 interface AladhanResponse {
   code: number;
@@ -32,8 +32,8 @@ export async function GET() {
     const month = today.getMonth() + 1;
     const year = today.getFullYear();
 
-    // Fetch prayer times from Aladhan API for Mecca
-    const url = `https://api.aladhan.com/v1/timings/${day}-${month}-${year}?latitude=${MECCA_LATITUDE}&longitude=${MECCA_LONGITUDE}&method=${CALCULATION_METHOD}&timezonestring=Asia/Riyadh`;
+    // Fetch prayer times from Aladhan API for Sierra Leone
+    const url = `https://api.aladhan.com/v1/timings/${day}-${month}-${year}?latitude=${SIERRA_LEONE_LATITUDE}&longitude=${SIERRA_LEONE_LONGITUDE}&method=${CALCULATION_METHOD}&timezonestring=Africa/Freetown`;
 
     const response = await fetch(url, {
       next: { revalidate: 3600 }, // Revalidate every hour

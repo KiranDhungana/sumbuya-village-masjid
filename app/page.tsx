@@ -13,26 +13,22 @@ export default function Home() {
     <>
       <Hero />
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <SectionHeading
-          title="Assalamu Alaikum Brothers and Sisters"
-          subtitle="A message from the Sesay Islamic Foundation"
-        />
-        <div className="mx-auto max-w-3xl space-y-6 rounded-2xl border border-emerald-100 bg-emerald-50/50 p-6 sm:p-8">
-          <p className="text-lg leading-relaxed text-emerald-800">
-            My name is Chernor Sesay, and together with my partner Mariama
-            Bangura Sesay, we founded the Sesay Islamic Foundation. For months,
-            we have been the sole funders of a major Masjid project in Sumbuya
-            Village (Koyo Chiefdom, Port Loko District), Sierra Leone.
-          </p>
-          <p className="text-lg leading-relaxed text-emerald-800">
-            We are now in the final stretch and seeking the support of our Ummah
-            to complete this sanctuary before Ramadan begins this February 2026.
-          </p>
+        {/* Video Section */}
+        <div className="mx-auto max-w-5xl rounded-2xl overflow-hidden shadow-2xl">
+          <video
+            src="/images/video.mp4"
+            className="w-full h-auto"
+            muted
+            loop
+            playsInline
+            autoPlay
+            controls
+          />
         </div>
 
         <div className="mt-16">
           <SectionHeading
-            title="📍 THE PROJECT: SUMBUYA VILLAGE MASJID"
+            title="📍 THE PROJECT: THE SESAY ISLAMIC"
             subtitle="Serving the community with faith and compassion"
           />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

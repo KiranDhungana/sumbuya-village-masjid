@@ -33,10 +33,15 @@ export async function POST(request: Request) {
     const sessionToken = createSession();
     const cookieStore = await cookies();
     
+    // Check if HTTPS is being used (for secure cookie flag)
+    // Use environment variable USE_HTTPS if set, otherwise check request URL
+    const useHttps = process.env.USE_HTTPS === "true" || 
+                     (typeof request.url !== "undefined" && request.url.startsWith("https://"));
+    
     // Set cookie (expires in 24 hours)
     cookieStore.set(SESSION_COOKIE_NAME, sessionToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: useHttps, // Only use secure flag if HTTPS is actually available
       sameSite: "lax",
       maxAge: 24 * 60 * 60, // 24 hours
       path: "/",

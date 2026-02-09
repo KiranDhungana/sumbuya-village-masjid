@@ -24,9 +24,9 @@ export default function Navbar() {
         <Link href="/" className="flex items-center gap-3">
           <Image
             src="/images/logo.jpeg"
-            alt="Sumbuya Village Masjid"
-            width={64}
-            height={64}
+            alt="The Sesay Islamic"
+            width={80}
+            height={80}
             className="rounded object-cover"
           />
           <span className="text-lg font-semibold text-emerald-800 sm:text-xl">

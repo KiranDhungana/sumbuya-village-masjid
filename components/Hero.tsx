@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { masjidInfo } from "@/data/masjid";
 import { contactInfo } from "@/data/contact";
 import { galleryImages } from "@/data/gallery";
@@ -20,17 +20,33 @@ export default function Hero({
   showCTA = true,
   showHadith = true,
 }: HeroProps) {
-  // Use first 6 images for the carousel
+  // Use first 6 images for the carousel (after the video)
   const carouselImages = galleryImages.slice(0, 6);
+  // Total carousel items: video + images
+  const totalItems = 1 + carouselImages.length;
   const [currentIndex, setCurrentIndex] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % carouselImages.length);
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % totalItems);
     }, 5000); // Change slide every 5 seconds
 
     return () => clearInterval(interval);
-  }, [carouselImages.length]);
+  }, [totalItems]);
+
+  // Handle video play/pause based on current index
+  useEffect(() => {
+    if (videoRef.current) {
+      if (currentIndex === 0) {
+        videoRef.current.play().catch(() => {
+          // Auto-play may be blocked by browser, ignore error
+        });
+      } else {
+        videoRef.current.pause();
+      }
+    }
+  }, [currentIndex]);
 
   const goToSlide = (index: number) => {
     setCurrentIndex(index);
@@ -38,40 +54,63 @@ export default function Hero({
 
   const goToPrevious = () => {
     setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? carouselImages.length - 1 : prevIndex - 1
+      prevIndex === 0 ? totalItems - 1 : prevIndex - 1
     );
   };
 
   const goToNext = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % carouselImages.length);
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % totalItems);
   };
 
   return (
     <section className="relative overflow-hidden px-4 py-20 sm:py-28 lg:py-36">
-      {/* Image Carousel Background */}
+      {/* Video and Image Carousel Background */}
       <div className="absolute inset-0">
-        {carouselImages.map((img, index) => (
-          <div
-            key={img.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ${
-              index === currentIndex ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <Image
-              src={img.src}
-              alt={img.alt}
-              fill
-              className="object-cover"
-              priority={index === 0}
-            />
-            {/* Dark overlay for better text readability */}
-            <div className="absolute inset-0 bg-black/50" />
-          </div>
-        ))}
+        {/* Video as first item */}
+        <div
+          className={`absolute inset-0 transition-opacity duration-1000 ${
+            currentIndex === 0 ? "opacity-100 z-10" : "opacity-0 z-0"
+          }`}
+        >
+          <video
+            ref={videoRef}
+            src="/images/video.mp4"
+            className="h-full w-full object-cover"
+            muted
+            loop
+            playsInline
+            autoPlay
+          />
+          {/* Dark overlay for better text readability */}
+          <div className="absolute inset-0 bg-black/50" />
+        </div>
+
+        {/* Images */}
+        {carouselImages.map((img, index) => {
+          const carouselIndex = index + 1; // +1 because video is at index 0
+          return (
+            <div
+              key={img.id}
+              className={`absolute inset-0 transition-opacity duration-1000 ${
+                carouselIndex === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
+              }`}
+            >
+              <Image
+                src={img.src}
+                alt={img.alt}
+                fill
+                className="object-cover"
+                priority={carouselIndex === 1}
+              />
+              {/* Dark overlay for better text readability */}
+              <div className="absolute inset-0 bg-black/50" />
+            </div>
+          );
+        })}
       </div>
 
       {/* Pattern overlay */}
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.05\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-40" />
+      <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.05\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-40 z-10" />
 
       {/* Navigation Arrows */}
       <button
@@ -94,21 +133,33 @@ export default function Hero({
       </button>
 
       {/* Dots Indicator */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-        {carouselImages.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => goToSlide(index)}
-            className={`h-2 rounded-full transition-all ${
-              index === currentIndex ? "w-8 bg-white" : "w-2 bg-white/50"
-            }`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+        {/* Video dot */}
+        <button
+          onClick={() => goToSlide(0)}
+          className={`h-2 rounded-full transition-all ${
+            0 === currentIndex ? "w-8 bg-white" : "w-2 bg-white/50"
+          }`}
+          aria-label="Go to video slide"
+        />
+        {/* Image dots */}
+        {carouselImages.map((_, index) => {
+          const carouselIndex = index + 1;
+          return (
+            <button
+              key={index}
+              onClick={() => goToSlide(carouselIndex)}
+              className={`h-2 rounded-full transition-all ${
+                carouselIndex === currentIndex ? "w-8 bg-white" : "w-2 bg-white/50"
+              }`}
+              aria-label={`Go to slide ${carouselIndex + 1}`}
+            />
+          );
+        })}
       </div>
 
       {/* Content */}
-      <div className="relative mx-auto max-w-4xl text-center">
+      <div className="relative mx-auto max-w-4xl text-center z-20">
         <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
           {title}
         </h1>

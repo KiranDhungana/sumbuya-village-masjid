@@ -20,4 +20,4 @@ export const jummahTimes = {
 };
 
 export const prayerTimesNote =
-  "Prayer times are fetched live from Makkah (Mecca), Saudi Arabia. Times are updated daily and may vary slightly during Ramadan.";
+  "Prayer times are calculated for Sierra Leone (Port Loko District). Times are updated daily and may vary slightly during Ramadan.";

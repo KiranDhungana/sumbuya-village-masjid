@@ -1,5 +1,5 @@
 export const masjidInfo = {
-  name: "Sumbuya Village Masjid",
+  name: "The Sesay Islamic",
   slogan: "Help Us Finish the House of Allah Before Ramadan 2026",
   shortDescription:
     "A masjid project in Sumbuya Village, Sierra Leone, by the Sesay Islamic Foundation. Capacity for 1,000 worshippers, free Quranic education, and support for orphans and the disabled.",
@@ -45,7 +45,7 @@ We have carried this project to the finish line, but we need your help to comple
     points: [
       "Shelter, food, and clothes",
       "Mastery of the Quran and Islamic Studies",
-      "Full English syllabus (Maths, Science, Writing, and Speaking)",
+      "Orphanage services: Comprehensive care for orphaned children, providing safe shelter, nutritious meals, free education, and essential clothing to support their growth and development",
     ],
   },
   waysToHelp: [

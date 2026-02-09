@@ -4,7 +4,7 @@ import JummahSection from "@/components/JummahSection";
 
 export const metadata = {
   title: "Prayer Times",
-  description: "Daily prayer times and Jummah schedule for Sumbuya Village Masjid.",
+  description: "Daily prayer times and Jummah schedule for The Sesay Islamic.",
 };
 
 export default function PrayerTimesPage() {

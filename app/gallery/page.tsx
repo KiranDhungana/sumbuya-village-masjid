@@ -4,7 +4,7 @@ import GalleryGrid from "@/components/GalleryGrid";
 
 export const metadata = {
   title: "Gallery",
-  description: "Photos of Sumbuya Village Masjid and community events.",
+  description: "Photos of The Sesay Islamic and community events.",
 };
 
 export default function GalleryPage() {
