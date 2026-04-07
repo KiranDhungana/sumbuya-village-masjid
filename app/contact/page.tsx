@@ -6,7 +6,7 @@ import { contactInfo } from "@/data/contact";
 
 export const metadata = {
   title: "Contact",
-  description: "Contact Sesay Islamic Foundation - WhatsApp 07507053758, The Sesay Islamic, Sierra Leone.",
+  description: "Contact MC Islamic Foundation - WhatsApp 07507053758, The MC Islamic, Sierra Leone.",
 };
 
 export default function ContactPage() {

@@ -1,11 +1,11 @@
 export const masjidInfo = {
-  name: "The Sesay Islamic",
+  name: "The MC Islamic",
   slogan: "Help Us Finish the House of Allah Before Ramadan 2026",
   shortDescription:
-    "A masjid project in Sumbuya Village, Sierra Leone, by the Sesay Islamic Foundation. Capacity for 1,000 worshippers, free Quranic education, and support for orphans and the disabled.",
+    "A masjid project in Sumbuya Village, Sierra Leone, by the MC Islamic Foundation. Capacity for 1,000 worshippers, free Quranic education, and support for orphans and the disabled.",
   fullDescription: `Assalamu Alaikum Brothers and Sisters,
 
-My name is Chernor Sesay, and together with my partner Mariama Bangura Sesay, we founded the Sesay Islamic Foundation. For months, we have been the sole funders of a major Masjid project in Sumbuya Village (Koyo Chiefdom, Port Loko District), Sierra Leone.
+My name is Chernor Sesay, and together with my partner Mariama Bangura Sesay, we founded the MC Islamic Foundation. For months, we have been the sole funders of a major Masjid project in Sumbuya Village (Koyo Chiefdom, Port Loko District), Sierra Leone.
 
 We are now in the final stretch and seeking the support of our Ummah to complete this sanctuary before Ramadan begins this February 2026.
 
@@ -16,7 +16,7 @@ We have carried this project to the finish line, but we need your help to comple
     primary: { name: "Chernor Sesay", role: "Co-Founder" },
     secondary: { name: "Mariama Bangura Sesay", role: "Co-Founder" },
   },
-  foundation: "Sesay Islamic Foundation",
+  foundation: "MC Islamic Foundation",
   location: "Sumbuya Village, Koyo Chiefdom, Port Loko District, Sierra Leone",
   capacity: { total: 1000, men: 700, women: 300 },
   communityMuslimPercent: 90,

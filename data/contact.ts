@@ -2,15 +2,15 @@ export const contactInfo = {
   address: "Sumbuya Village, Koyo Chiefdom, Port Loko District, Sierra Leone",
   phone: "+44 7507 053758",
   whatsapp: "07507053758",
-  email: "info@sesayislamicfoundation.org",
+  email: "info@mcislamicfoundation.org",
   openingHours: "Reach us on WhatsApp for enquiries",
-  website: "sesayislamicfoundation.org",
+  website: "mcislamicfoundation.org",
   websiteNote: "Launching 1st Week of Ramadan",
   socialLinks: {
-    facebook: "https://facebook.com/sesayislamicfoundation",
-    twitter: "https://twitter.com/sesayislamicfoundation",
-    instagram: "https://instagram.com/sesayislamicfoundation",
-    youtube: "https://youtube.com/@sesayislamicfoundation",
+    facebook: "https://facebook.com/mcislamicfoundation",
+    twitter: "https://twitter.com/mcislamicfoundation",
+    instagram: "https://instagram.com/mcislamicfoundation",
+    youtube: "https://youtube.com/@mcislamicfoundation",
   },
 };
 

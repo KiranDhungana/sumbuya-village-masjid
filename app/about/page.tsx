@@ -21,7 +21,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading
           title="Our Story"
-          subtitle="Sesay Islamic Foundation — Serving Sumbuya Village"
+          subtitle="MC Islamic Foundation — Serving Sumbuya Village"
         />
         <div className="mt-10 space-y-8 text-emerald-800">
           <p className="text-lg leading-relaxed">{masjidInfo.fullDescription}</p>

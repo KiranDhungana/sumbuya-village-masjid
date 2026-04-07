@@ -28,7 +28,7 @@ export default function Home() {
 
         <div className="mt-16">
           <SectionHeading
-            title="📍 THE PROJECT: THE SESAY ISLAMIC"
+            title="📍 THE PROJECT: THE MC ISLAMIC"
             subtitle="Serving the community with faith and compassion"
           />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
