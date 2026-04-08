@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CustomCursor from "@/components/CustomCursor";
 import { masjidInfo } from "@/data/masjid";
 
 const geistSans = Geist({
@@ -37,8 +38,14 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen antialiased flex flex-col bg-white text-emerald-900`}
       >
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <CustomCursor />
         <Navbar />
-        <div className="flex-1">{children}</div>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

@@ -22,8 +22,8 @@ function Lightbox({
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
-      if (e.key === "ArrowLeft") hasPrev && onPrev();
-      if (e.key === "ArrowRight") hasNext && onNext();
+      if (e.key === "ArrowLeft" && hasPrev) onPrev();
+      if (e.key === "ArrowRight" && hasNext) onNext();
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
@@ -72,9 +72,13 @@ function Lightbox({
         </button>
       )}
       <div className="relative max-h-[90vh] max-w-4xl" onClick={(e) => e.stopPropagation()}>
-        <img
+        <Image
           src={image.src}
           alt={image.alt}
+          width={1600}
+          height={1200}
+          sizes="(max-width: 768px) 100vw, 80vw"
+          quality={80}
           className="max-h-[90vh] w-auto rounded-lg object-contain"
         />
         {image.caption && (
@@ -109,9 +113,12 @@ export default function GalleryGrid() {
             className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-emerald-100 shadow-md transition hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
             onClick={() => open(index)}
           >
-            <img
+            <Image
               src={img.src}
               alt={img.alt}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              quality={80}
               className="h-full w-full object-cover transition group-hover:scale-105"
             />
             {img.caption && (

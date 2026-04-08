@@ -80,6 +80,7 @@ export default function Hero({
             loop
             playsInline
             autoPlay
+            preload="metadata"
           />
           {/* Dark overlay for better text readability */}
           <div className="absolute inset-0 bg-black/50" />
@@ -101,6 +102,8 @@ export default function Hero({
                 fill
                 className="object-cover"
                 priority={carouselIndex === 1}
+                sizes="100vw"
+                quality={80}
               />
               {/* Dark overlay for better text readability */}
               <div className="absolute inset-0 bg-black/50" />
