@@ -1,7 +1,7 @@
 export const contactInfo = {
   address: "Sumbuya Village, Koyo Chiefdom, Port Loko District, Sierra Leone",
-  phone: "+44 7507 053758",
-  whatsapp: "07507053758",
+  phone: "+232 30 257105",
+  whatsapp: "+232 30 257105",
   email: "info@mcislamicfoundation.org",
   openingHours: "Reach us on WhatsApp for enquiries",
   website: "mcislamicfoundation.org",

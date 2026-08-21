@@ -6,7 +6,7 @@ import { contactInfo } from "@/data/contact";
 
 export const metadata = {
   title: "Contact",
-  description: "Contact MC Islamic Foundation - WhatsApp 07507053758, The MC Islamic, Sierra Leone.",
+  description: `Contact MC Islamic Foundation - WhatsApp ${contactInfo.whatsapp}, The MC Islamic, Sierra Leone.`,
 };
 
 export default function ContactPage() {
@@ -20,7 +20,7 @@ export default function ContactPage() {
       />
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading
-          title="📲 CONTACT US ON WHATSAPP: 07507053758"
+          title={`📲 CONTACT US ON WHATSAPP: ${contactInfo.whatsapp}`}
           subtitle="Reach out for enquiries, visits, donations, or support."
         />
         <div className="mt-12 grid gap-12 lg:grid-cols-2">
